@@ -1,0 +1,18 @@
+@page "/pizzas"
+@using PizzaShopW03.Models
+@inject PizzaShopW03.Services.PizzaService PizzaService
+
+<PageTitle>Get Pizza</PageTitle>
+
+<h1>Get Pizza</h1>
+<p>Prices are shown in Brazil's currency (<b>R$</b>) using the <code>pt-BR</code> culture.</p>
+
+<ul>
+    @foreach (var pizza in PizzaService.GetPizzas())
+    {
+        <li style="margin-bottom: 12px;">
+            <b>@pizza.Name</b> — @pizza.Price.ToString("C")
+            <div>@pizza.Description</div>
+        </li>
+    }
+</ul>

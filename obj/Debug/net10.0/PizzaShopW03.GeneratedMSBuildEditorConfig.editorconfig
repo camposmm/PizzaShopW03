@@ -34,20 +34,8 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/Home.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/MyOrders.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xNeU9yZGVycy5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/NotFound.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xOb3RGb3VuZC5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/Pizzas.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQaXp6YXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/Weather.razor]
@@ -73,3 +61,31 @@ build_metadata.AdditionalFiles.CssScope = b-u0pyhogyd7
 [C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Layout/ReconnectModal.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-tsurs78clh
+
+[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-ksds31n7v6
+
+[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/MyOrders.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xNeU9yZGVycy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-20hx4mug1v
+
+[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/Order.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xPcmRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-8g1nfg0opr
+
+[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/PizzaDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQaXp6YURldGFpbHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-xi5bn5jfkl
+
+[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Pages/Pizzas.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQaXp6YXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-anrd01wga3
+
+[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Shared/OrderSidebar.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcT3JkZXJTaWRlYmFyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-hl5nel6xmd
+
+[C:/Users/mmcds/OneDrive/Área de Trabalho/PizzaShopW03/Components/Shared/TopBar.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcVG9wQmFyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-zda45306dw

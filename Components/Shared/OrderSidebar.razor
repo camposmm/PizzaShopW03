@@ -1,0 +1,61 @@
+@inject OrderState OrderState
+@inject NavigationManager Nav
+
+<div class="sidebar">
+    <div class="sidebar-card">
+        <h3>Your Order</h3>
+
+        @if (!OrderState.HasItems)
+        {
+            <p class="muted">Click a pizza to add it to your order.</p>
+        }
+        else
+        {
+            <ul class="items">
+                @foreach (var item in OrderState.Items)
+                {
+                    <li class="item">
+                        <div class="item-main">
+                            <div class="item-name">@item.Pizza.Name</div>
+                            <div class="item-meta">@item.Quantity × @item.Pizza.Price.ToString("C")</div>
+                        </div>
+
+                        <div class="item-right">
+                            <div class="item-total">@item.TotalPrice.ToString("C")</div>
+                            <button class="remove" type="button" @onclick="() => Remove(item)">✕</button>
+                        </div>
+                    </li>
+                }
+            </ul>
+
+            <div class="total">
+                <span>Total</span>
+                <strong>@OrderState.Total.ToString("C")</strong>
+            </div>
+
+            <button class="checkout" type="button" @onclick="Checkout">
+                Checkout
+            </button>
+        }
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        OrderState.OnChange += StateHasChanged;
+    }
+
+    private void Remove(PizzaShopW03.Models.OrderItem item) => OrderState.RemoveItem(item);
+
+    private void Checkout()
+    {
+        OrderState.Checkout();
+        Nav.NavigateTo("/my-orders");
+    }
+
+    public void Dispose()
+    {
+        OrderState.OnChange -= StateHasChanged;
+    }
+}

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PizzaShopW03")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0fce45316ead02da6c1dd2dd5c3a375f0f170df0")]
 [assembly: System.Reflection.AssemblyProductAttribute("PizzaShopW03")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PizzaShopW03")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

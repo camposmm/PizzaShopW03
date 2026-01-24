@@ -1,0 +1,39 @@
+@page "/pizza/{Id:int}"
+@inject PizzaShopW03.Services.PizzaService PizzaService
+
+<h1 class="page-title">Pizza Details</h1>
+
+@if (pizza is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    var imgUrl = $"/images/pizzas/{pizza.ImageName}";
+
+    <div class="details">
+        <img class="photo" src="@imgUrl" alt="@pizza.Name" />
+
+        <div class="info">
+            <h2>@pizza.Name</h2>
+            <p>@pizza.Description</p>
+            <p><strong>Price:</strong> @pizza.Price.ToString("C")</p>
+
+            @if (pizza.IsVegetarian)
+            {
+                <p class="veg">Vegetarian</p>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PizzaShopW03.Models.Pizza? pizza;
+
+    protected override void OnParametersSet()
+    {
+        pizza = PizzaService.GetPizza(Id);
+    }
+}

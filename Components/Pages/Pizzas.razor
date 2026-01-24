@@ -1,18 +1,32 @@
 @page "/pizzas"
-@using PizzaShopW03.Models
-@inject PizzaShopW03.Services.PizzaService PizzaService
+@inject PizzaService PizzaService
+@inject OrderState OrderState
 
-<PageTitle>Get Pizza</PageTitle>
+<h1 class="title">Get Pizza</h1>
+<p class="subtitle">
+    Prices are shown in Brazil's currency (<strong>R$</strong>) using the <span class="tag">pt-BR</span> culture.
+</p>
 
-<h1>Get Pizza</h1>
-<p>Prices are shown in Brazil's currency (<b>R$</b>) using the <code>pt-BR</code> culture.</p>
+<div class="grid">
+    <div class="list">
+        @foreach (var pizza in PizzaService.GetPizzas())
+        {
+            <button class="pizza-card" type="button" @onclick="() => AddToOrder(pizza)">
+                <div class="img" style="background-image: url('/images/pizzas/@pizza.ImageName')"></div>
 
-<ul>
-    @foreach (var pizza in PizzaService.GetPizzas())
-    {
-        <li style="margin-bottom: 12px;">
-            <b>@pizza.Name</b> — @pizza.Price.ToString("C")
-            <div>@pizza.Description</div>
-        </li>
-    }
-</ul>
+                <div class="overlay">
+                    <div class="name">@pizza.Name</div>
+                    <div class="desc">@pizza.Description</div>
+                </div>
+
+                <div class="price">@pizza.Price.ToString("C")</div>
+            </button>
+        }
+    </div>
+
+    <OrderSidebar />
+</div>
+
+@code {
+    private void AddToOrder(Pizza pizza) => OrderState.AddPizza(pizza);
+}

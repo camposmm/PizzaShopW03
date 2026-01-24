@@ -1,36 +1,38 @@
 using System.Globalization;
-using Microsoft.AspNetCore.Localization;
 using PizzaShopW03.Components;
 using PizzaShopW03.Services;
+using PizzaShopW03.State;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ✅ Brazil formatting everywhere (currency, numbers, etc.)
+var culture = new CultureInfo("pt-BR");
+CultureInfo.DefaultThreadCurrentCulture = culture;
+CultureInfo.DefaultThreadCurrentUICulture = culture;
+
+// Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// App services
 builder.Services.AddSingleton<PizzaService>();
+builder.Services.AddScoped<OrderState>();
 
 var app = builder.Build();
 
-// Force Brazil culture (pt-BR) so ToString("C") prints R$
-var brCulture = new CultureInfo("pt-BR");
-var localizationOptions = new RequestLocalizationOptions
-{
-    DefaultRequestCulture = new RequestCulture(brCulture),
-    SupportedCultures = [brCulture],
-    SupportedUICultures = [brCulture]
-};
-app.UseRequestLocalization(localizationOptions);
-
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error");
+    app.UseExceptionHandler("/Error", createScopeForErrors: true);
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+
+// ✅ THIS is required to serve /wwwroot/images/... and CSS/JS
 app.UseStaticFiles();
+
+// Keep if your project uses static web assets
+app.MapStaticAssets();
+
 app.UseAntiforgery();
 
 app.MapRazorComponents<App>()

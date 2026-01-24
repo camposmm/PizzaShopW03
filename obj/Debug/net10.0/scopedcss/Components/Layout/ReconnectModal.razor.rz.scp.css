@@ -1,157 +1,68 @@
-.components-reconnect-first-attempt-visible[b-tsurs78clh],
-.components-reconnect-repeated-attempt-visible[b-tsurs78clh],
-.components-reconnect-failed-visible[b-tsurs78clh],
-.components-pause-visible[b-tsurs78clh],
-.components-resume-failed-visible[b-tsurs78clh],
-.components-rejoining-animation[b-tsurs78clh] {
-    display: none;
-}
-
-#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-show .components-rejoining-animation[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-paused .components-pause-visible[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-retrying[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-failed[b-tsurs78clh],
-#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible[b-tsurs78clh] {
-    display: block;
-}
-
+/*
+  CSS isolation for the reconnect modal used by Blazor Server.
+  Keep it valid plain CSS (no SCSS nesting), otherwise the browser may drop
+  rules and leave the UI in a dimmed state.
+*/
 
 #components-reconnect-modal[b-tsurs78clh] {
-    background-color: white;
-    width: 20rem;
-    margin: 20vh auto;
-    padding: 2rem;
-    border: 0;
-    border-radius: 0.5rem;
-    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
-    animation: components-reconnect-modal-fadeOutOpacity-b-tsurs78clh 0.5s both;
-    &[open]
-
-{
-    animation: components-reconnect-modal-slideUp-b-tsurs78clh 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s, components-reconnect-modal-fadeInOpacity-b-tsurs78clh 0.5s ease-in-out 0.3s;
-    animation-fill-mode: both;
-}
-
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 520px;
+  width: calc(100% - 2rem);
 }
 
 #components-reconnect-modal[b-tsurs78clh]::backdrop {
-    background-color: rgba(0, 0, 0, 0.4);
-    animation: components-reconnect-modal-fadeInOpacity-b-tsurs78clh 0.5s ease-in-out;
-    opacity: 1;
+  background: rgba(0, 0, 0, 0.55);
 }
 
-@keyframes components-reconnect-modal-slideUp-b-tsurs78clh {
-    0% {
-        transform: translateY(30px) scale(0.95);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
+#components-reconnect-modal .components-reconnect-body[b-tsurs78clh] {
+  background: rgba(30, 34, 44, 0.98);
+  color: #fff;
+  border-radius: 14px;
+  padding: 1.25rem 1.25rem 1rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
-@keyframes components-reconnect-modal-fadeInOpacity-b-tsurs78clh {
-    0% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
-}
-
-@keyframes components-reconnect-modal-fadeOutOpacity-b-tsurs78clh {
-    0% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-    }
-}
-
-.components-reconnect-container[b-tsurs78clh] {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+#components-reconnect-modal h5[b-tsurs78clh] {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 #components-reconnect-modal p[b-tsurs78clh] {
-    margin: 0;
-    text-align: center;
+  margin: 0;
+  opacity: 0.9;
+  line-height: 1.35;
+}
+
+/* Show one message at a time based on the state Blazor writes on the dialog */
+#components-reconnect-modal p[b-tsurs78clh] {
+  display: none;
+}
+
+#components-reconnect-modal[data-reconnect-state='none'] p[data-reconnect-state='none'][b-tsurs78clh],
+#components-reconnect-modal[data-reconnect-state='reconnecting'] p[data-reconnect-state='reconnecting'][b-tsurs78clh],
+#components-reconnect-modal[data-reconnect-state='failed'] p[data-reconnect-state='failed'][b-tsurs78clh],
+#components-reconnect-modal[data-reconnect-state='rejected'] p[data-reconnect-state='rejected'][b-tsurs78clh] {
+  display: block;
+}
+
+#components-reconnect-modal .components-reconnect-footer[b-tsurs78clh] {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: flex-end;
 }
 
 #components-reconnect-modal button[b-tsurs78clh] {
-    border: 0;
-    background-color: #6b9ed2;
-    color: white;
-    padding: 4px 24px;
-    border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-    #components-reconnect-modal button:hover[b-tsurs78clh] {
-        background-color: #3b6ea2;
-    }
-
-    #components-reconnect-modal button:active[b-tsurs78clh] {
-        background-color: #6b9ed2;
-    }
-
-.components-rejoining-animation[b-tsurs78clh] {
-    position: relative;
-    width: 80px;
-    height: 80px;
-}
-
-    .components-rejoining-animation div[b-tsurs78clh] {
-        position: absolute;
-        border: 3px solid #0087ff;
-        opacity: 1;
-        border-radius: 50%;
-        animation: components-rejoining-animation-b-tsurs78clh 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
-    }
-
-        .components-rejoining-animation div:nth-child(2)[b-tsurs78clh] {
-            animation-delay: -0.5s;
-        }
-
-@keyframes components-rejoining-animation-b-tsurs78clh {
-    0% {
-        top: 40px;
-        left: 40px;
-        width: 0;
-        height: 0;
-        opacity: 0;
-    }
-
-    4.9% {
-        top: 40px;
-        left: 40px;
-        width: 0;
-        height: 0;
-        opacity: 0;
-    }
-
-    5% {
-        top: 40px;
-        left: 40px;
-        width: 0;
-        height: 0;
-        opacity: 1;
-    }
-
-    100% {
-        top: 0px;
-        left: 0px;
-        width: 80px;
-        height: 80px;
-        opacity: 0;
-    }
+#components-reconnect-modal button:hover[b-tsurs78clh] {
+  background: rgba(255, 255, 255, 0.14);
 }

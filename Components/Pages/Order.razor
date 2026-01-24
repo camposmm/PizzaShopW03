@@ -1,0 +1,52 @@
+@page "/order"
+@inject PizzaShopW03.State.OrderState OrderState
+@inject NavigationManager Nav
+
+<h1 class="page-title">Checkout</h1>
+
+@if (!OrderState.Items.Any())
+{
+    <p>No items yet.</p>
+    <button class="btn" type="button" @onclick="GoToPizzas">Back to pizzas</button>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Pizza</th>
+                <th>Qty</th>
+                <th>Each</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in OrderState.Items)
+            {
+                <tr>
+                    <td>@item.Pizza.Name</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Pizza.Price.ToString("C")</td>
+                    <td>@(item.Pizza.Price * item.Quantity).ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p><strong>Order Total:</strong> @OrderState.Total.ToString("C")</p>
+
+    <button class="btn" type="button" @onclick="Checkout">Place Order</button>
+}
+
+@code {
+    private void GoToPizzas()
+    {
+        Nav.NavigateTo("/pizzas");
+    }
+
+    private void Checkout()
+    {
+        OrderState.Checkout();
+        Nav.NavigateTo("/my-orders");
+    }
+}

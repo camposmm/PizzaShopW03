@@ -1,8 +1,25 @@
 @page "/my-orders"
-
-<PageTitle>My Orders</PageTitle>
+@inject OrderState OrderState
 
 <h1>My Orders</h1>
-<p>This page exists to demonstrate routing/navigation for the Week 03 assignment.</p>
 
-<p><i>No orders yet.</i></p>
+@if (OrderState.PastOrders.Count == 0)
+{
+    <p>You have no past orders yet.</p>
+}
+else
+{
+    @foreach (var order in OrderState.PastOrders)
+    {
+        <div style="margin-bottom:16px; padding:14px; border:1px solid rgba(255,255,255,0.12); border-radius:12px;">
+            <div><strong>@order.CreatedUtc.ToLocalTime().ToString("g")</strong></div>
+            <ul>
+                @foreach (var item in order.Items)
+                {
+                    <li>@item.Quantity × @item.Pizza.Name — @item.TotalPrice.ToString("C")</li>
+                }
+            </ul>
+            <div><strong>Total:</strong> @order.Total.ToString("C")</div>
+        </div>
+    }
+}
